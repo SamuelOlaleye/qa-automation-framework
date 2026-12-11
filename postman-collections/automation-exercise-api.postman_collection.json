@@ -1,0 +1,268 @@
+{
+  "info": {
+    "_postman_id": "3fc73ccb-70f5-42fb-8d9e-132b7e8ee843",
+    "name": "Automation Exercise API Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "24043307"
+  },
+  "item": [
+    {
+      "name": "GET All Products List",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response contains products array\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.responseCode).to.eql(200);",
+              "    pm.expect(jsonData.products).to.be.an(\"array\").that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/productsList",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "productsList"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST Create Account",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const timestamp = Date.now();",
+              "const email = `qa.test.${timestamp}@example.com`;",
+              "pm.environment.set(\"userEmail\", email);"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Account created in response body\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.responseCode).to.eql(201);",
+              "    pm.expect(jsonData.message).to.include(\"User created\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "Sam QA"
+            },
+            {
+              "key": "email",
+              "value": "{{userEmail}}"
+            },
+            {
+              "key": "password",
+              "value": "{{userPassword}}"
+            },
+            {
+              "key": "title",
+              "value": "Mr"
+            },
+            {
+              "key": "birth_date",
+              "value": "10"
+            },
+            {
+              "key": "birth_month",
+              "value": "05"
+            },
+            {
+              "key": "birth_year",
+              "value": "1992"
+            },
+            {
+              "key": "firstname",
+              "value": "Sam"
+            },
+            {
+              "key": "lastname",
+              "value": "Gemily"
+            },
+            {
+              "key": "company",
+              "value": "QA Lab"
+            },
+            {
+              "key": "address1",
+              "value": "12 Test Lane"
+            },
+            {
+              "key": "address2",
+              "value": "Suite 4"
+            },
+            {
+              "key": "country",
+              "value": "United Kingdom"
+            },
+            {
+              "key": "zipcode",
+              "value": "ST1 1AA"
+            },
+            {
+              "key": "state",
+              "value": "Staffordshire"
+            },
+            {
+              "key": "city",
+              "value": "Stoke-on-Trent"
+            },
+            {
+              "key": "mobile_number",
+              "value": "07700900123"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/createAccount",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "createAccount"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST Verify Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"User exists and login verified\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.responseCode).to.eql(200);",
+              "    pm.expect(jsonData.message).to.include(\"User exists\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "email",
+              "value": "{{userEmail}}"
+            },
+            {
+              "key": "password",
+              "value": "{{userPassword}}"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/verifyLogin",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "verifyLogin"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE Account",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Account deleted cleanly\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.responseCode).to.eql(200);",
+              "    pm.expect(jsonData.message).to.include(\"Account deleted\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "email",
+              "value": "{{userEmail}}"
+            },
+            {
+              "key": "password",
+              "value": "{{userPassword}}"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/deleteAccount",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "deleteAccount"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
