@@ -1,0 +1,35 @@
+// Page Object representing the Login and New User Signup forms on /login
+class LoginPage {
+    // Centralized locators using Automation Exercise's stable data-qa attributes and visible text
+    elements = {
+      // Login form fields and submit button
+      loginEmailInput: () => cy.get('[data-qa="login-email"]'),
+      loginPasswordInput: () => cy.get('[data-qa="login-password"]'),
+      loginButton: () => cy.get('[data-qa="login-button"]'),
+  
+      // Validation message displayed when login credentials are invalid
+      loginErrorMessage: () => cy.contains("p", "Your email or password is incorrect!"),
+  
+      // Signup form fields and submit button
+      signupNameInput: () => cy.get('[data-qa="signup-name"]'),
+      signupEmailInput: () => cy.get('[data-qa="signup-email"]'),
+      signupButton: () => cy.get('[data-qa="signup-button"]'),
+    };
+  
+    // Fills email and password—clearing first prevents leftover text—then submits the login form
+    login(email, password) {
+      this.elements.loginEmailInput().clear().type(email);
+      this.elements.loginPasswordInput().clear().type(password);
+      this.elements.loginButton().click();
+    }
+  
+    // Starts the registration flow with a name and email address
+    startSignup(name, email) {
+      this.elements.signupNameInput().clear().type(name);
+      this.elements.signupEmailInput().clear().type(email);
+      this.elements.signupButton().click();
+    }
+  }
+  
+  // Export an instance so specs can import LoginPage and call LoginPage.login(...) directly
+  export default new LoginPage();

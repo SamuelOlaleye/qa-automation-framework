@@ -1,0 +1,19 @@
+// Page Object representing the All Products catalog and search functionality on /products
+class ProductsPage {
+  // Centralized locators for search controls, headings, and product cards
+  elements = {
+    searchInput: () => cy.get("#search_product"),
+    searchButton: () => cy.get("#submit_search"),
+    pageHeading: () => cy.contains("h2", "All Products"),
+    searchedHeading: () => cy.contains("h2", "Searched Products"),
+    productCards: () => cy.get(".product-image-wrapper"),
+  };
+
+  // Enters a product query and clicks the search button
+  searchFor(productName) {
+    this.elements.searchInput().clear().type(productName);
+    this.elements.searchButton().click();
+  }
+}
+
+export default new ProductsPage();

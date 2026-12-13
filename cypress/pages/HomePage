@@ -1,0 +1,48 @@
+// Page Object representing the top navigation and main landing page of Automation Exercise
+class HomePage {
+    // Centralized element getters so selectors live in one place instead of inside test files
+    elements = {
+      // Finds an <a> link containing the text "Signup / Login"
+      signupLoginLink: () => cy.contains("a", "Signup / Login"),
+  
+      // Finds the "Products" navigation link in the header
+      productsLink: () => cy.contains("a", "Products"),
+  
+      // Finds the header item shown once a user is authenticated ("Logged in as <Username>")
+      loggedInUserBanner: () => cy.contains("a", "Logged in as"),
+  
+      // Finds the "Logout" link in the top navigation bar
+      logoutLink: () => cy.contains("a", "Logout"),
+  
+      // Finds the "Delete Account" link in the top navigation bar
+      deleteAccountLink: () => cy.contains("a", "Delete Account"),
+    };
+  
+    // Navigates to the site root using baseUrl from cypress.config.js
+    visit() {
+      cy.visit("/");
+    }
+  
+    // Opens the Signup / Login page
+    clickSignupLogin() {
+      this.elements.signupLoginLink().click();
+    }
+  
+    // Opens the All Products catalog page
+    clickProducts() {
+      this.elements.productsLink().click();
+    }
+  
+    // Logs the current user out of the application
+    clickLogout() {
+      this.elements.logoutLink().click();
+    }
+  
+    // Clicks the account deletion link on the page
+    clickDeleteAccount() {
+      this.elements.deleteAccountLink().click();
+    }
+  }
+  
+  // Export a single shared instance ("new HomePage()") so tests can call HomePage.visit() directly
+  export default new HomePage();
