@@ -4,7 +4,10 @@
   "description": "End-to-end UI (Cypress) and REST API (Postman) test automation framework built from scratch with CI/CD integration.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test:api": "npx --yes newman run postman-collections/automation-exercise-api.postman_collection.json -e postman-collections/automation-exercise-prod.postman_environment.json",
+    "test:ui": "npx cypress run --browser chrome",
+    "cy:open": "npx cypress open",
+    "test": "npm run test:api && npm run test:ui"
   },
   "repository": {
     "type": "git",
